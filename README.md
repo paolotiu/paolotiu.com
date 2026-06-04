@@ -1,72 +1,69 @@
-# Welcome to TanStack.com!
+# paolotiu.com
 
-This site is built with TanStack Router!
+My personal website and portfolio — [paolotiu.com](https://paolotiu.com).
 
-- [TanStack Router Docs](https://tanstack.com/router)
+Built with [TanStack Start](https://tanstack.com/start) (TanStack Router + Vite),
+React 19, and Tailwind CSS v4.
 
-It's deployed automagically with Netlify!
+## Tech stack
 
-- [Netlify](https://netlify.com/)
+- **[TanStack Start](https://tanstack.com/start)** — full-stack React framework with file-based routing
+- **[React 19](https://react.dev)**
+- **[Vite 6](https://vite.dev)** — dev server and bundler
+- **[Tailwind CSS v4](https://tailwindcss.com)** — styling
+- **[Motion](https://motion.dev)** — animations
+- **[Content Collections](https://www.content-collections.dev)** + **[Zod](https://zod.dev)** — type-safe MDX blog posts
+- **TypeScript**
 
 ## Development
 
-From your terminal:
+Install dependencies and start the dev server (runs on [http://localhost:3000](http://localhost:3000)):
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-This starts your app in development mode, rebuilding assets on file changes.
+## Scripts
 
-## Editing and previewing the docs of TanStack projects locally
+| Command      | Description                              |
+| ------------ | ---------------------------------------- |
+| `pnpm dev`   | Start the dev server on port 3000        |
+| `pnpm build` | Build for production and type-check      |
+| `pnpm start` | Run the production server from `.output` |
 
-The documentations for all TanStack projects except for `React Charts` are hosted on [https://tanstack.com](https://tanstack.com), powered by this TanStack Router app.
-In production, the markdown doc pages are fetched from the GitHub repos of the projects, but in development they are read from the local file system.
+## Project structure
 
-Follow these steps if you want to edit the doc pages of a project (in these steps we'll assume it's [`TanStack/form`](https://github.com/tanstack/form)) and preview them locally :
-
-1. Create a new directory called `tanstack`.
-
-```sh
-mkdir tanstack
+```
+content/posts/      MDX blog posts (validated by content-collections.ts)
+archived-posts/     Unpublished / shelved posts
+src/
+  routes/           File-based routes (TanStack Router)
+  sections/index/   Homepage sections (projects, writing, contact)
+  components/       Shared UI (navbar, animations, error boundaries)
+  styles/           Global CSS and fonts
+  assets/           Images and logos
+public/             Static assets
 ```
 
-2. Enter the directory and clone this repo and the repo of the project there.
+## Writing
 
-```sh
-cd tanstack
-git clone git@github.com:TanStack/tanstack.com.git
-git clone git@github.com:TanStack/form.git
+Blog posts live in `content/posts/` as `.mdx` files. Each post needs frontmatter
+matching the schema in `content-collections.ts`:
+
+```mdx
+---
+title: My Post Title
+summary: A short description.
+publishedAt: 2024-01-01
+tags: react, typescript
+---
+
+Post content goes here.
 ```
 
-> [!NOTE]
-> Your `tanstack` directory should look like this:
->
-> ```
-> tanstack/
->    |
->    +-- form/
->    |
->    +-- tanstack.com/
-> ```
+Posts are rendered at `/writing/$slug`.
 
-> [!WARNING]
-> Make sure the name of the directory in your local file system matches the name of the project's repo. For example, `tanstack/form` must be cloned into `form` (this is the default) instead of `some-other-name`, because that way, the doc pages won't be found.
+## Deployment
 
-3. Enter the `tanstack/tanstack.com` directory, install the dependencies and run the app in dev mode:
-
-```sh
-cd tanstack.com
-pnpm i
-# The app will run on https://localhost:3000 by default
-pnpm dev
-```
-
-4. Now you can visit http://localhost:3000/form/latest/docs/overview in the browser and see the changes you make in `tanstack/form/docs`.
-
-> [!NOTE]
-> The updated pages need to be manually reloaded in the browser.
-
-> [!WARNING]
-> You will need to update the `docs/config.json` file (in the project's repo) if you add a new doc page!
+Deployed on [Netlify](https://netlify.com).
