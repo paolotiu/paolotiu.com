@@ -66,4 +66,4 @@ Posts are rendered at `/writing/$slug`.
 
 ## Deployment
 
-Deployed on [Netlify](https://netlify.com).
+Deployed on [Vercel](https://vercel.com).
