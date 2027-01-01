@@ -1,6 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { allPosts } from 'content-collections';
 
+// Newest first. Dates are Y-M-D but not always zero-padded, so compare them numerically.
+const dateValue = (date: string) => {
+  const [y, m, d] = date.split('-').map(Number);
+  return Date.UTC(y, m - 1, d);
+};
+const posts = [...allPosts].sort((a, b) => dateValue(b.publishedAt) - dateValue(a.publishedAt));
+
 export const WritingSection = () => {
   return (
     <section className="section relative z-10" id="writing">
@@ -9,9 +16,9 @@ export const WritingSection = () => {
         <div className="w-3 bg-accent h-0.5" />
       </div>
       <ul className="flex flex-col gap-2 mt-4">
-        {allPosts.map((post) => (
+        {posts.map((post) => (
           <Link
-            to="/writing/$slug"
+            to="/blog/$slug"
             params={{
               slug: post._meta.path,
             }}

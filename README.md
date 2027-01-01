@@ -36,7 +36,6 @@ pnpm dev
 
 ```
 content/posts/      MDX blog posts (validated by content-collections.ts)
-archived-posts/     Unpublished / shelved posts
 src/
   routes/           File-based routes (TanStack Router)
   sections/index/   Homepage sections (projects, writing, contact)
@@ -62,7 +61,7 @@ tags: react, typescript
 Post content goes here.
 ```
 
-Posts are rendered at `/writing/$slug`.
+Posts are rendered at `/blog/$slug`.
 
 ## Deployment
 

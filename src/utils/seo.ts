@@ -1,3 +1,5 @@
+export const SITE_URL = 'https://www.paolotiu.com';
+
 export const seo = ({
   title,
   description,
